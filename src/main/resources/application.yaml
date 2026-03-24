@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: spring-boot-swagger-load-file
+
+# for single swagger ui loading
+#springdoc:
+  #swagger-ui:
+    #default internal path, note from browser it will call for swagger json view data.
+    #url: /v3/api-docs
+    #external endpoint, https://petstore.swagger.io/v2/swagger.json Note, this is swagger version 2
+    #url: https://petstore.swagger.io/v2/swagger.json
+    #custom internal static folder path, so swagger url - http://localhost:8080/swagger/swagger.json
+    #url: /swagger/swagger.json
+
+# for multiple swagger url loading
+springdoc:
+  swagger-ui:
+    # note this is Set collections, so no order will be maintained.
+    urls[0]:
+      name: app
+      display-name: app-swagger
+      url: /v3/api-docs
+    urls[1]:
+      name: internal
+      display-name: internal-swagger
+      url: /swagger/swagger.json
+    urls[2]:
+      name: external
+      display-name: external-swagger
+      url: https://petstore.swagger.io/v2/swagger.json
